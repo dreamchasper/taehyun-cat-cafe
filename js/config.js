@@ -6,8 +6,8 @@
 //    your data is protected by the RLS rules in supabase/schema.sql.
 //    Leave both empty to run the site in "local mode" (wishes only save in
 //    the visitor's own browser, the gallery uses the sample list in content.js).
-export const SUPABASE_URL = '';
-export const SUPABASE_ANON_KEY = '';
+export const SUPABASE_URL = 'https://hfjqvxvaharwtjztemkh.supabase.co';
+export const SUPABASE_ANON_KEY = 'sb_publishable_g67kR4nMfB1iwQwVByF11A_yaGJhq8x';
 
 // 2) The birthday moment. Countdown ends here, then the cafe "opens".
 export const BIRTHDAY = '2027-02-05T00:00:00+09:00';
