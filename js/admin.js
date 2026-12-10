@@ -38,7 +38,7 @@ let sb;
   route(data.session);
 })();
 
-let current;
+let current; // undefined until the first check, so "logged out" still shows the login form
 async function route(session) {
   const userId = session?.user?.id || null;
   if (userId === current) return;
@@ -68,13 +68,13 @@ $('#login-form').addEventListener('submit', async (e) => {
   e.preventDefault();
   const btn = $('button', e.currentTarget);
   btn.disabled = true;
-  const { error } = await sb.auth.signInWithOtp({
+  const { error } = await sb.auth.signInWithPassword({
     email: $('#email').value.trim(),
-    options: { shouldCreateUser: false, emailRedirectTo: location.href.split('#')[0] },
+    password: $('#password').value,
   });
   btn.disabled = false;
-  if (error) notice(`Could not send the link: ${error.message}`, true);
-  else notice('Check your inbox and open the login link on this device ♡');
+  if (error) notice('Wrong email or password.', true);
+  else { notice(''); $('#password').value = ''; }
 });
 $('#sign-out').addEventListener('click', async () => { await sb.auth.signOut(); notice('Signed out.'); });
 
