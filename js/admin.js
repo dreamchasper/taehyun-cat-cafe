@@ -38,7 +38,7 @@ let sb;
   route(data.session);
 })();
 
-let current = null;
+let current;
 async function route(session) {
   const userId = session?.user?.id || null;
   if (userId === current) return;
