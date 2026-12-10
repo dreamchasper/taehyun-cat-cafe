@@ -14,7 +14,7 @@ export const BIRTHDAY = '2027-02-05T00:00:00+09:00';
 export const BIRTHDAY_LABEL = '05.02.2027'; // printed on the receipt
 
 // 3) Sharing
-export const SITE_URL = 'https://your-site.vercel.app'; // put your real link here
+export const SITE_URL = 'https://taehyunscatcafe.vercel.app'; // put your real link here
 export const HASHTAG = ''; // e.g. 'HappyTaehyunDay' (no #). Leave empty to skip.
 
 // (How many reports hide a wish is set in supabase/schema.sql: report_wish.)
