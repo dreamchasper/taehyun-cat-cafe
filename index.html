@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Taehyun's Cat Cafe</title>
+  <meta name="description" content="A cat cafe that opens for one very special day. A fan-made birthday site for Taehyun.">
+  <meta property="og:title" content="Taehyun's Cat Cafe">
+  <meta property="og:description" content="A cat cafe that opens for one very special day :3">
+  <meta property="og:image" content="assets/dagonyang.png">
+  <link rel="icon" href="assets/dagonyang.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Griffy&family=Kanit:wght@400;500;700;800&family=Silkscreen&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="page">
+  <div class="renda" aria-hidden="true"></div>
+
+  <div class="wrap">
+    <!-- HEADER -->
+    <header class="site-header">
+      <nav class="tabs" aria-label="Main">
+        <a href="#gallery">Moartist Gallery</a>
+        <a href="#order">Order a Wish</a>
+        <a href="#games">Games</a>
+        <a href="#crew">TCC's Crew</a>
+      </nav>
+      <div class="bar">
+        <img class="cat" src="assets/dagonyang.png" alt="Dagonyang">
+        <div class="wel">Welcome to...</div>
+        <h1 class="ttl">Taehyun's Cat Cafe</h1>
+      </div>
+    </header>
+
+    <!-- MAIN MENU -->
+    <section id="main" class="panel main-menu">
+      <h2 class="panel-title blue">The Main Menu</h2>
+      <div class="main-body">
+        <div class="main-left">
+          <p class="headline" id="headline">Opening soon:</p>
+          <p class="tagline">A cat cafe that opens for one very special day :3</p>
+          <div class="countdown" id="countdown" aria-live="off">
+            <div class="cd"><span class="cdn" data-unit="d">00</span><span class="cdl">Days</span></div>
+            <div class="cd"><span class="cdn" data-unit="h">00</span><span class="cdl">Hours</span></div>
+            <div class="cd"><span class="cdn" data-unit="m">00</span><span class="cdl">Mins</span></div>
+            <div class="cd"><span class="cdn" data-unit="s">00</span><span class="cdl">Secs</span></div>
+          </div>
+          <button type="button" class="btn-pill" id="blow-btn" hidden>Blow out the candle!</button>
+          <p class="birthday-msg" id="birthday-msg" role="status" hidden>Happy birthday, Taehyun! ♡</p>
+        </div>
+        <div class="cake">
+          <img class="img-or-slot round" src="assets/cake.png" alt="Dagonyang-themed birthday cake" data-label="Dagonyang-themed cake">
+        </div>
+      </div>
+      <div class="confetti" id="confetti" aria-hidden="true"></div>
+    </section>
+
+    <!-- GALLERY -->
+    <section id="gallery" class="panel">
+      <h2 class="panel-title yellow split">
+        <span>Moartist's Gallery</span>
+        <span class="title-note"><span id="fanart-count">0</span> artworks · tap to zoom</span>
+      </h2>
+      <div class="gallery-row" id="gallery-row">
+        <p class="empty-note">Fanarts are on their way ~</p>
+      </div>
+    </section>
+
+    <!-- ORDER A WISH -->
+    <div id="order" class="row">
+      <div class="side-col">
+        <div class="panel pad">
+          <img class="img-or-slot square" src="assets/tyun.jpg" alt="Kang Taehyun" data-label="Tyun photo">
+          <p class="small">Meet Kang Taehyun!</p>
+        </div>
+        <div class="panel pad grow">
+          <button type="button" class="btn-fact" id="fact-btn">Click for a random fun fact 👇</button>
+          <div class="fact-box" id="fact-box" aria-live="polite">Your fun fact shows up here ~</div>
+        </div>
+      </div>
+
+      <section class="panel order-panel">
+        <h2 class="panel-title blue">Order a Wish!</h2>
+        <img class="img-or-slot barista" src="assets/onyang-barista.png" alt="Onyang the barista" data-label="Onyang the barista">
+        <form class="order-form" id="order-form" novalidate>
+          <div class="shortf">
+            <label for="un">Username/Name</label>
+            <input id="un" name="name" placeholder="@angelb1tten" maxlength="40" autocomplete="nickname">
+            <label for="co">Country</label>
+            <input id="co" name="country" placeholder="Indonesia" maxlength="40" autocomplete="country-name">
+          </div>
+          <label for="wi">Your wish for Taehyun</label>
+          <textarea id="wi" name="message" rows="6" maxlength="500" required></textarea>
+          <div class="char-count"><span id="char-count">0</span>/500</div>
+          <button type="submit" class="btn-dark center">Print Your Receipt</button>
+          <p class="form-status" id="form-status" role="status"></p>
+        </form>
+      </section>
+    </div>
+
+    <!-- ORDERS -->
+    <section class="panel">
+      <h2 class="panel-title yellow">Orders</h2>
+      <div class="ordgrid" id="orders">
+        <p class="empty-note">No orders yet. Be the first! ♡</p>
+      </div>
+    </section>
+
+    <!-- GAMES + PLAYLIST -->
+    <div id="games" class="row">
+      <div class="games-col">
+        <!-- QUIZ -->
+        <section class="panel" id="quiz">
+          <h2 class="panel-title blue small-title">Quiz: How well do you know Tyun?</h2>
+          <div class="quiz-view" data-view="idle">
+            <p>Answer 10 questions made by the biggest solomons. How many can you get right?</p>
+            <div class="chips"><span id="quiz-count-chip">10 questions</span><span>about 3 mins</span></div>
+            <button type="button" class="btn-dark" data-quiz="start">Start quiz</button>
+          </div>
+          <div class="quiz-view" data-view="play" hidden>
+            <div class="quiz-top"><span>Question <span id="q-num">1</span></span><span><span id="q-num2">1</span>/<span id="q-total">10</span></span></div>
+            <div class="progress"><div class="progress-fill" id="q-progress"></div></div>
+            <p class="q-text" id="q-text"></p>
+            <div class="answers" id="answers"></div>
+            <div class="quiz-feedback" id="quiz-feedback" hidden>
+              <span role="status" id="feedback-text"></span>
+              <button type="button" class="btn-dark" data-quiz="next" id="next-btn">Next question</button>
+            </div>
+            <button type="button" class="btn-link" data-quiz="quit">Quit quiz</button>
+          </div>
+          <div class="quiz-view center-col" data-view="done" hidden>
+            <div class="small bold">You scored</div>
+            <div class="big-score"><span id="score">0</span>/<span id="score-total">10</span></div>
+            <p id="score-msg"></p>
+            <div class="btn-row">
+              <button type="button" class="btn-dark" data-quiz="start">Try again</button>
+              <button type="button" class="btn-light" data-quiz="quit">Back</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- BLIND COOKIE -->
+        <section class="panel grow" id="cookie">
+          <h2 class="panel-title yellow small-title">Blind Cookie</h2>
+          <div class="cookie-body">
+            <div class="cookie-board" id="cookie-board">
+              <img class="cookie-face" src="assets/cookie/face.png" alt="" data-fallback="face">
+              <div class="cookie-parts" id="cookie-parts"></div>
+              <button type="button" class="blindfold" id="blindfold" hidden aria-label="Tap to place the topping"><span id="blind-label">Tap to place</span></button>
+            </div>
+            <div class="cookie-side">
+              <div data-cookie-view="idle">
+                <p class="small">Decorate the cookie face without looking! Place 5 toppings blind, then see how it turns out.</p>
+                <button type="button" class="btn-dark" data-cookie="start">Start game</button>
+              </div>
+              <div data-cookie-view="play" hidden>
+                <p class="small">Tap the covered cookie where you think each topping goes.</p>
+                <div class="bold">Topping <span id="topping-num">1</span>/<span id="topping-total">5</span>: <span id="topping-name"></span></div>
+                <div class="btn-row">
+                  <button type="button" class="btn-light" data-cookie="quit">Quit</button>
+                </div>
+              </div>
+              <div data-cookie-view="done" hidden>
+                <div class="small bold">Cookie accuracy</div>
+                <div class="big-score small-big"><span id="cookie-score">0</span>%</div>
+                <p class="small" id="cookie-msg"></p>
+                <div class="btn-row">
+                  <button type="button" class="btn-dark" data-cookie="start">Play again</button>
+                  <button type="button" class="btn-light" data-cookie="quit">Done</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- PLAYLIST -->
+      <section class="panel playlist">
+        <h2 class="panel-title plain small-title">Cafe Playlist</h2>
+        <ol class="songs" id="songs"></ol>
+      </section>
+    </div>
+
+    <!-- CREW -->
+    <section id="crew" class="panel">
+      <h2 class="panel-title blue">Meet The Crew!</h2>
+      <div class="crew-body">
+        <p>Thank you so much to all the MOAs who helped build this cafe!!</p>
+        <div class="crew-grid" id="crew-grid"></div>
+      </div>
+    </section>
+  </div>
+
+  <footer class="site-footer">non-commercial fan project · photos &amp; art belong to their owners · made with love by angelb1tten and moana &lt;3</footer>
+</div>
+
+<!-- FANART LIGHTBOX -->
+<div class="overlay" id="lightbox" hidden>
+  <div class="dialog lightbox" role="dialog" aria-modal="true" aria-labelledby="lb-title">
+    <div class="dialog-head">
+      <span id="lb-title"></span>
+      <button type="button" class="icon-btn" data-close aria-label="Close">
+        <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 2 L16 16 M16 2 L2 16" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+    <div class="lb-stage">
+      <img id="lb-img" alt="">
+      <p class="lb-empty" id="lb-empty" hidden>No image yet</p>
+      <button type="button" class="nav-btn prev" id="lb-prev" aria-label="Previous fanart">
+        <svg width="14" height="16" viewBox="0 0 14 16" aria-hidden="true"><path d="M11 1 L3 8 L11 15" stroke="currentColor" stroke-width="3" fill="none"/></svg>
+      </button>
+      <button type="button" class="nav-btn next" id="lb-next" aria-label="Next fanart">
+        <svg width="14" height="16" viewBox="0 0 14 16" aria-hidden="true"><path d="M3 1 L11 8 L3 15" stroke="currentColor" stroke-width="3" fill="none"/></svg>
+      </button>
+    </div>
+    <div class="lb-info">
+      <div>
+        <div class="small muted">Art by</div>
+        <div class="lb-artist" id="lb-artist"></div>
+        <div class="bold"><span id="lb-handle"></span> · <span id="lb-pos"></span></div>
+      </div>
+      <a class="btn-dark link-btn" id="lb-link" href="#" target="_blank" rel="noopener">Visit the artist →</a>
+    </div>
+  </div>
+</div>
+
+<!-- RECEIPT POPUP -->
+<div class="overlay" id="receipt-pop" hidden>
+  <div class="receipt-wrap" role="dialog" aria-modal="true" aria-label="Your receipt">
+    <button type="button" class="icon-btn round-close" data-close aria-label="Close">
+      <svg width="16" height="16" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 2 L16 16 M16 2 L2 16" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>
+    </button>
+    <div class="receipt" id="receipt">
+      <div class="r-title">Café Tyun</div>
+      <div class="r-pixel center"><span id="r-date">05.02.2027</span> · order #<span id="r-no">—</span></div>
+      <div class="r-dash"></div>
+      <div class="r-pixel">1x wish for taehyun</div>
+      <div class="r-wish" id="r-wish"></div>
+      <div class="r-dash"></div>
+      <div class="r-from r-pixel"><span>from</span><span class="right"><span id="r-name"></span><br><span id="r-country"></span></span></div>
+      <div class="r-pixel center">thank u, come again!</div>
+    </div>
+    <div class="btn-row">
+      <button type="button" class="btn-pixel blue" id="r-download">download</button>
+      <button type="button" class="btn-pixel" id="r-share">share to X</button>
+    </div>
+    <p class="r-status" id="r-status" role="status"></p>
+  </div>
+</div>
+
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

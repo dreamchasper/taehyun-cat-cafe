@@ -1,0 +1,46 @@
+/* Staff room (admin.html) — builds on style.css */
+.admin { margin-top: 30px; }
+.admin-head .panel-title { font-size: 30px; }
+.admin-head-body { padding: 12px 16px; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+.notice { margin: 0; padding: 12px 16px; font-weight: 700; }
+.notice.error { background: var(--wrong); }
+
+.admin-form { padding: 16px; display: flex; flex-direction: column; gap: 8px; max-width: 460px; }
+.admin-form.two-col { max-width: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 16px; }
+.admin-form .field { display: flex; flex-direction: column; gap: 4px; }
+.admin-form .full { grid-column: 1 / -1; }
+.admin-form label { font-size: 13px; font-weight: 500; }
+.admin-form input, .filter select {
+  min-height: 40px; padding: 0 10px; border: 2px solid var(--brown-2); background: #fff; color: var(--brown);
+}
+.admin-form input[type="file"] { padding: 6px; }
+.admin-form .btn-dark { align-self: flex-start; }
+.top-line { border-top: 2px solid var(--ink); }
+
+.admin-tabs { display: flex; gap: 0; margin-bottom: -2px; }
+.admin-tabs button {
+  min-height: 42px; padding: 0 22px; border: 2px solid var(--ink); border-bottom: 0;
+  border-radius: 6px 6px 0 0; background: var(--milk); font-weight: 700; color: var(--ink);
+}
+.admin-tabs button + button { border-left: 0; }
+.admin-tabs button[aria-selected="true"] { background: var(--brown); color: var(--honey); }
+
+.admin-list { padding: 12px 16px 16px; display: flex; flex-direction: column; }
+.admin-item { display: flex; gap: 14px; align-items: center; padding: 10px 0; border-bottom: 2px dotted var(--brown-2); }
+.admin-item img { width: 72px; height: 90px; object-fit: cover; background: var(--slot); flex: none; }
+.admin-item .info { flex: 1; min-width: 0; }
+.admin-item .info p { margin: 2px 0 0; white-space: pre-line; word-break: break-word; }
+.admin-item .actions { display: flex; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
+.admin-item .actions button { min-height: 38px; padding: 0 14px; font-size: 13px; }
+.badge { display: inline-block; margin-left: 6px; padding: 1px 8px; font-family: var(--pixel); font-size: 10px; border: 1.5px solid var(--brown); background: var(--honey); }
+.badge.hidden-badge { background: var(--wrong); }
+.btn-danger { border: 2px solid #8A1C1C; background: #fff; color: #8A1C1C; font-weight: 700; }
+.btn-danger:hover { background: #8A1C1C; color: #fff; }
+.filter { display: flex; align-items: center; gap: 6px; }
+.filter select { min-height: 32px; font-family: var(--body); font-size: 13px; }
+
+@media (max-width: 640px) {
+  .admin-form.two-col { grid-template-columns: 1fr; }
+  .admin-item { flex-wrap: wrap; }
+  .admin-item .actions { width: 100%; justify-content: flex-start; }
+}
