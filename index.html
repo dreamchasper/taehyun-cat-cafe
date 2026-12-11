@@ -25,6 +25,7 @@
         <a href="#gallery">Moartist Gallery</a>
         <a href="#order">Order a Wish</a>
         <a href="#games">Games</a>
+        <a href="#photobooth">Photo booth</a>
         <a href="#crew">TCC's Crew</a>
       </nav>
       <div class="bar">
@@ -47,14 +48,20 @@
             <div class="cd"><span class="cdn" data-unit="m">00</span><span class="cdl">Mins</span></div>
             <div class="cd"><span class="cdn" data-unit="s">00</span><span class="cdl">Secs</span></div>
           </div>
-          <button type="button" class="btn-pill" id="blow-btn" hidden>Blow out the candle!</button>
-          <p class="birthday-msg" id="birthday-msg" role="status" hidden>Happy birthday, Taehyun! ♡</p>
+          <div class="open-extras" id="open-extras" hidden>
+            <p class="bday">Happy birthday, Taehyun! ♡</p>
+            <p class="small">Thank you for coming to his cafe today ~</p>
+            <div class="btn-row">
+              <a class="btn-dark link-btn" href="#order">Order a wish</a>
+              <button type="button" class="btn-light" id="invite-btn">Invite a friend</button>
+            </div>
+            <p class="small invite-status" id="invite-status" role="status"></p>
+          </div>
         </div>
         <div class="cake">
           <img class="img-or-slot round" src="assets/cake.png" alt="Dagonyang-themed birthday cake" data-label="Dagonyang-themed cake">
         </div>
       </div>
-      <div class="confetti" id="confetti" aria-hidden="true"></div>
     </section>
 
     <!-- GALLERY -->
@@ -71,9 +78,27 @@
     <!-- ORDER A WISH -->
     <div id="order" class="row">
       <div class="side-col">
-        <div class="panel pad">
-          <img class="img-or-slot square" src="assets/tyun.jpg" alt="Kang Taehyun" data-label="Tyun photo">
-          <p class="small">Meet Kang Taehyun!</p>
+        <div class="panel pad gacha">
+          <button type="button" class="pc-card" id="pc-card" aria-label="Pull a random Taehyun photocard">
+            <span class="pc-inner">
+              <span class="pc-face pc-back" aria-hidden="true">
+                <img src="assets/dagonyang.png" alt="">
+                <span class="pc-back-title">Café Tyun</span>
+                <span class="pc-back-tap">tap to pull!</span>
+              </span>
+              <span class="pc-face pc-front">
+                <img id="pc-img" alt="">
+                <span class="pc-empty" id="pc-empty">[photocard]</span>
+              </span>
+            </span>
+            <span class="pc-sparkles" id="pc-sparkles" aria-hidden="true"></span>
+          </button>
+          <p class="small pc-caption" id="pc-caption" aria-live="polite">get your pc!</p>
+          <p class="pc-collect"><span id="pc-got">0</span>/<span id="pc-total">0</span> collected</p>
+          <div class="btn-row pc-actions" id="pc-actions" hidden>
+            <button type="button" class="btn-dark small-btn" id="pc-again">Pull again</button>
+            <button type="button" class="btn-light small-btn" id="pc-save">Save</button>
+          </div>
         </div>
         <div class="panel pad grow">
           <button type="button" class="btn-fact" id="fact-btn">Click for a random fun fact 👇</button>
@@ -183,9 +208,48 @@
       </section>
     </div>
 
+    <!-- PHOTOBOOTH -->
+    <section id="photobooth" class="panel">
+      <h2 class="panel-title blue split">
+        <span>Photobooth</span>
+        <span class="title-note">your photos never leave your device</span>
+      </h2>
+      <div class="booth">
+        <div class="booth-stage" id="booth-stage">
+          <video id="booth-video" playsinline muted hidden></video>
+          <img id="booth-result" alt="Your photobooth strip" hidden>
+          <div class="booth-idle" id="booth-idle">
+            <img src="assets/dagonyang.png" alt="">
+            <p>Pose! We take 4 photos, then print your strip.</p>
+          </div>
+          <div class="booth-count" id="booth-count" aria-live="assertive"></div>
+          <div class="booth-flash" id="booth-flash"></div>
+        </div>
+        <div class="booth-side">
+          <div class="booth-thumbs" id="booth-thumbs" aria-label="Photos taken">
+            <span></span><span></span><span></span><span></span>
+          </div>
+          <fieldset class="booth-frames">
+            <legend>Strip colour</legend>
+            <label><input type="radio" name="frame" value="honey" checked><span class="sw honey"></span>Honey</label>
+            <label><input type="radio" name="frame" value="vichy"><span class="sw vichy"></span>Vichy</label>
+            <label><input type="radio" name="frame" value="teddy"><span class="sw teddy"></span>Teddy</label>
+          </fieldset>
+          <div class="btn-row">
+            <button type="button" class="btn-dark" id="booth-start">Open camera</button>
+            <button type="button" class="btn-dark" id="booth-shoot" hidden>Take 4 photos</button>
+            <button type="button" class="btn-dark" id="booth-download" hidden>Download</button>
+            <button type="button" class="btn-light" id="booth-share" hidden>Share</button>
+            <button type="button" class="btn-light" id="booth-retake" hidden>Retake</button>
+          </div>
+          <p class="small booth-status" id="booth-status" role="status"></p>
+        </div>
+      </div>
+    </section>
+
     <!-- CREW -->
     <section id="crew" class="panel">
-      <h2 class="panel-title blue">Meet The Crew!</h2>
+      <h2 class="panel-title yellow">Meet The Crew!</h2>
       <div class="crew-body">
         <p>Thank you so much to all the MOAs who helped build this cafe!!</p>
         <div class="crew-grid" id="crew-grid"></div>

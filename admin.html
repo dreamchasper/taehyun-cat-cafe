@@ -41,6 +41,7 @@
     <div id="dash" hidden>
       <div class="admin-tabs" role="tablist">
         <button type="button" role="tab" aria-selected="true" data-tab="fanarts">Fanarts</button>
+        <button type="button" role="tab" aria-selected="false" data-tab="photocards">Photocards</button>
         <button type="button" role="tab" aria-selected="false" data-tab="wishes">Wishes</button>
       </div>
 
@@ -60,6 +61,21 @@
         </form>
         <h2 class="panel-title blue top-line">In the gallery <span class="title-note" id="fanart-total"></span></h2>
         <div class="admin-list" id="fanart-list"></div>
+      </section>
+
+      <section class="panel" data-panel="photocards" hidden>
+        <h2 class="panel-title yellow">Add photocards</h2>
+        <form class="admin-form two-col" id="pc-form">
+          <div class="field full">
+            <label for="pc-files">Images (you can pick several at once)</label>
+            <input id="pc-files" type="file" accept="image/png,image/jpeg,image/webp,image/gif" multiple required>
+          </div>
+          <div class="field"><label for="pc-caption">Caption (optional, used for all picked files)</label><input id="pc-caption" maxlength="60" placeholder="Sanctuary era"></div>
+          <div class="field"><label for="pc-sort">Order (smaller = first)</label><input id="pc-sort" type="number" value="0"></div>
+          <div class="field full"><button type="submit" class="btn-dark" id="pc-submit">Upload photocards</button></div>
+        </form>
+        <h2 class="panel-title blue top-line">In the gacha <span class="title-note" id="pc-total-admin"></span></h2>
+        <div class="admin-list" id="pc-list"></div>
       </section>
 
       <section class="panel" data-panel="wishes" hidden>

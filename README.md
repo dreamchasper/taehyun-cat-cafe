@@ -43,7 +43,7 @@ Tanpa Supabase, web jalan dalam **local mode**:
 - ucapan cuma tersimpan di browser masing-masing pengunjung
 - galeri pakai contoh dari `SAMPLE_FANARTS` di `content.js`
 
-Tips: buka `http://localhost:8000/?open` buat lihat tampilan **setelah countdown habis** (tombol tiup lilin).
+Tips: buka `http://localhost:8000/?open` buat lihat tampilan **setelah countdown habis** ("We're open!").
 
 ---
 
@@ -93,7 +93,7 @@ Langkah ini bikin:
 ### c. Bikin akun admin
 1. Buka **Authentication → Sign In / Providers → Email**, pastikan nyala.
 2. Matikan **Allow new users to sign up** (biar orang lain nggak bisa bikin akun).
-3. Buka **Authentication → Users → Add user → Create new user**, isi email kamu, lalu ulangi buat Moana.
+3. Buka **Authentication → Users → Add user → Create new user**. Isi email (boleh bohongan) dan **password yang kamu ingat**, centang *Auto Confirm User*, lalu ulangi buat Moana. Email + password ini yang dipakai login ke Staff Room.
 4. Balik ke **SQL Editor** dan jalankan (ganti emailnya):
    ```sql
    insert into public.admins (user_id, note)
@@ -102,7 +102,7 @@ Langkah ini bikin:
    on conflict do nothing;
    ```
 
-### d. Atur link login
+### d. Atur URL (opsional)
 Di **Authentication → URL Configuration**:
 - **Site URL**: link web kamu, misal `https://taehyuncatcafe.vercel.app`
 - **Redirect URLs**: tambahkan `https://taehyuncatcafe.vercel.app/admin` (dan `http://localhost:8000/admin.html` kalau mau tes di laptop)
@@ -112,7 +112,7 @@ Di **Authentication → URL Configuration**:
 ## 4. Pakai Staff Room
 
 1. Buka `https://web-kamu/admin`.
-2. Isi email, lalu klik **Send me a login link** dan buka link di email.
+2. Isi email + password akun staff (yang dibuat di Supabase), lalu klik **Log in**.
 3. **Tab Fanarts**: upload gambar, isi judul, artist, @username, link akun, dan urutan. Fanart langsung muncul di galeri, dan bisa dihapus dari sini.
 4. **Tab Wishes**: lihat semua ucapan (filter: Reported / Hidden). Ada tombol **Hide**, **Show again**, dan **Delete**.
 

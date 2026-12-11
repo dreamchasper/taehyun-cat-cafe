@@ -60,6 +60,7 @@ async function route(session) {
   $('#login-view').hidden = true;
   $('#dash').hidden = false;
   loadFanarts();
+  loadPhotocards();
   loadWishes();
 }
 
@@ -188,4 +189,65 @@ async function deleteWish(w) {
   if (error) return notice(error.message, true);
   notice(`Deleted wish #${w.id}.`);
   loadWishes();
+}
+
+/* ---------- photocards (gacha) ---------- */
+async function loadPhotocards() {
+  const { data, error } = await sb.from('photocards').select('*').order('sort').order('created_at');
+  if (error) return notice(error.message, true);
+  $('#pc-total-admin').textContent = `· ${data.length}`;
+  const list = $('#pc-list');
+  list.replaceChildren();
+  if (!data.length) list.append(el('p', { class: 'empty-note', text: 'No photocards yet. Upload some above.' }));
+  for (const p of data) {
+    list.append(el('div', { class: 'admin-item' },
+      el('img', { src: fanartUrl(p.image_path), alt: '' }),
+      el('div', { class: 'info' },
+        el('b', { text: p.caption || '(no caption)' }),
+        el('p', { class: 'small muted', text: `order ${p.sort}` })),
+      el('div', { class: 'actions' },
+        el('button', { type: 'button', class: 'btn-danger', text: 'Delete', onclick: () => deletePhotocard(p) }))));
+  }
+}
+
+$('#pc-form').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const files = [...$('#pc-files').files];
+  if (!files.length) return notice('Pick at least one image.', true);
+  const btn = $('#pc-submit');
+  btn.disabled = true;
+  let done = 0;
+  try {
+    for (const file of files) {
+      btn.textContent = `Uploading ${done + 1}/${files.length}...`;
+      const ext = (file.name.split('.').pop() || 'png').toLowerCase().replace(/[^a-z0-9]/g, '');
+      const path = `pc/${Date.now()}-${Math.random().toString(36).slice(2, 8)}.${ext}`;
+      const up = await sb.storage.from(FANART_BUCKET).upload(path, file, { contentType: file.type, upsert: false });
+      if (up.error) throw up.error;
+      const ins = await sb.from('photocards').insert({
+        image_path: path,
+        caption: $('#pc-caption').value.trim() || null,
+        sort: Number($('#pc-sort').value) || 0,
+      });
+      if (ins.error) { await sb.storage.from(FANART_BUCKET).remove([path]); throw ins.error; }
+      done++;
+    }
+    e.target.reset();
+    notice(`Added ${done} photocard${done > 1 ? 's' : ''} to the gacha ♡`);
+  } catch (err) {
+    notice(`Upload stopped after ${done} file(s): ${err.message}`, true);
+  } finally {
+    btn.disabled = false;
+    btn.textContent = 'Upload photocards';
+    loadPhotocards();
+  }
+});
+
+async function deletePhotocard(p) {
+  if (!confirm(`Delete this photocard${p.caption ? ` (${p.caption})` : ''}? This removes the image for good.`)) return;
+  const del = await sb.from('photocards').delete().eq('id', p.id);
+  if (del.error) return notice(del.error.message, true);
+  await sb.storage.from(FANART_BUCKET).remove([p.image_path]);
+  notice('Photocard deleted.');
+  loadPhotocards();
 }

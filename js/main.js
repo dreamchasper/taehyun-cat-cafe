@@ -4,6 +4,8 @@
 import { BIRTHDAY, BIRTHDAY_LABEL, SITE_URL, HASHTAG } from './config.js';
 import { FUN_FACTS, QUIZ, QUIZ_MESSAGES, SONGS, CREW, COOKIE_PARTS, SAMPLE_FANARTS } from './content.js';
 import { isConfigured, getSupabase, fanartUrl } from './supabase.js';
+import './gacha.js';
+import './photobooth.js';
 
 const $ = (sel, root = document) => root.querySelector(sel);
 const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
@@ -34,7 +36,7 @@ $$('img.img-or-slot').forEach((img) => {
 });
 
 /* =========================================================
-   COUNTDOWN + CANDLE
+   COUNTDOWN
    ========================================================= */
 const target = Date.parse(BIRTHDAY);
 const units = Object.fromEntries($$('[data-unit]').map((n) => [n.dataset.unit, n]));
@@ -53,31 +55,30 @@ function openCafe() {
   opened = true;
   $('#headline').textContent = "We're open!";
   $('#countdown').hidden = true;
-  $('#blow-btn').hidden = false;
+  $('#open-extras').hidden = false;
 }
-// Preview the birthday state early by adding ?open to the address
+// Preview the opened state early by adding ?open to the address
 if (new URLSearchParams(location.search).has('open')) openCafe();
 tick();
 setInterval(tick, 1000);
 
-$('#blow-btn').addEventListener('click', () => {
-  $('#blow-btn').hidden = true;
-  $('#birthday-msg').hidden = false;
-  confetti();
-});
-function confetti() {
-  const box = $('#confetti');
-  const colors = ['#331800', '#BBD0E1', '#FDEEBE', '#7A4A22', '#F2C9B8'];
-  for (let i = 0; i < 70; i++) {
-    const bit = el('i');
-    bit.style.left = Math.random() * 100 + '%';
-    bit.style.background = colors[i % colors.length];
-    bit.style.animationDelay = Math.random() * 0.6 + 's';
-    bit.style.transform = `rotate(${Math.random() * 360}deg)`;
-    box.append(bit);
-    setTimeout(() => bit.remove(), 2600);
+// "Invite a friend" copies the site link
+$('#invite-btn').addEventListener('click', async () => {
+  const btn = $('#invite-btn');
+  let ok = false;
+  try { await navigator.clipboard.writeText(SITE_URL); ok = true; }
+  catch {
+    const t = el('textarea', { readonly: '' });
+    t.value = SITE_URL;
+    t.style.position = 'fixed'; t.style.opacity = '0';
+    document.body.append(t); t.select();
+    try { ok = document.execCommand('copy'); } catch { ok = false; }
+    t.remove();
   }
-}
+  $('#invite-status').textContent = ok ? 'Link copied! Send it to your friends ♡' : `Copy this link: ${SITE_URL}`;
+  btn.textContent = ok ? 'Link copied! ♡' : 'Invite a friend';
+  setTimeout(() => { btn.textContent = 'Invite a friend'; }, 2500);
+});
 
 /* =========================================================
    FUN FACT

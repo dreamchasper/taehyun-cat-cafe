@@ -124,6 +124,47 @@ drop policy if exists "admins delete fanart images" on storage.objects;
 create policy "admins delete fanart images" on storage.objects
   for delete using (bucket_id = 'fanarts' and public.is_admin());
 
+
+-- ---------- PHOTOCARDS (Gacha PC) ----------
+create table if not exists public.photocards (
+  id bigint generated always as identity primary key,
+  image_path text not null,          -- file path in the "fanarts" storage bucket (inside pc/)
+  caption text,                      -- e.g. "Sanctuary era"
+  sort integer not null default 0,
+  created_at timestamptz not null default now()
+);
+alter table public.photocards enable row level security;
+
+drop policy if exists "everyone sees photocards" on public.photocards;
+create policy "everyone sees photocards" on public.photocards
+  for select using (true);
+drop policy if exists "admins add photocards" on public.photocards;
+create policy "admins add photocards" on public.photocards
+  for insert with check (public.is_admin());
+drop policy if exists "admins edit photocards" on public.photocards;
+create policy "admins edit photocards" on public.photocards
+  for update using (public.is_admin()) with check (public.is_admin());
+drop policy if exists "admins remove photocards" on public.photocards;
+create policy "admins remove photocards" on public.photocards
+  for delete using (public.is_admin());
+
+grant select on public.photocards to anon, authenticated;
+grant insert, update, delete on public.photocards to authenticated;
+grant usage, select on all sequences in schema public to anon, authenticated;
+
+-- ---------- TABLE ACCESS ----------
+-- Newer Supabase projects do not open new tables to the website automatically.
+-- These lines let the site reach the tables; the policies above still decide
+-- who may do what (e.g. only admins can delete).
+grant usage on schema public to anon, authenticated;
+grant select, insert on public.wishes to anon, authenticated;
+grant update, delete on public.wishes to authenticated;
+grant select on public.fanarts to anon, authenticated;
+grant insert, update, delete on public.fanarts to authenticated;
+grant select on public.admins to authenticated;
+grant usage, select on all sequences in schema public to anon, authenticated;
+grant execute on function public.is_admin() to anon, authenticated;
+
 -- =========================================================
 -- LAST STEP (run separately, after you created the admin accounts
 -- in Authentication → Users). Replace the emails with yours:
