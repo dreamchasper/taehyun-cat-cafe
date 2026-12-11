@@ -80,10 +80,10 @@ function reveal() {
   $('#cookie-score').textContent = pct;
   $('#cookie-label').textContent = perfect ? 'PERFECT COOKIE!' : 'Cookie accuracy';
   $('#cookie-msg').textContent =
-    perfect ? 'Exactly like the real one. Were you peeking?! ♡' :
-    pct >= 70 ? 'So close! Tyun would happily eat this one.' :
+    perfect ? 'Exactly like the real one. Were you peeking??' :
+    pct >= 70 ? 'So close! Kai would happily eat this one.' :
     pct >= 40 ? 'Abstract art, but make it delicious.' :
-    'This cookie has seen things... try again!';
+    'Man, this cookie has seen things... try again!';
   if (perfect) showFinal(true);
   view('done');
 }
