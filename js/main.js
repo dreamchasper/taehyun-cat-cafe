@@ -2,10 +2,11 @@
 // Taehyun's Cat Cafe — main site script
 // =========================================================
 import { BIRTHDAY, BIRTHDAY_LABEL, SITE_URL, HASHTAG } from './config.js';
-import { FUN_FACTS, QUIZ, QUIZ_MESSAGES, SONGS, CREW, COOKIE_PARTS, SAMPLE_FANARTS } from './content.js';
+import { FUN_FACTS, QUIZ, QUIZ_MESSAGES, SONGS, CREW, SAMPLE_FANARTS } from './content.js';
 import { isConfigured, getSupabase, fanartUrl } from './supabase.js';
 import './gacha.js';
 import './photobooth.js';
+import './cookie.js';
 
 const $ = (sel, root = document) => root.querySelector(sel);
 const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
@@ -500,90 +501,6 @@ $('#quiz').addEventListener('click', (e) => {
   if (act === 'start') quizStart();
   if (act === 'next') quizNext();
   if (act === 'quit') quizView('idle');
-});
-
-/* =========================================================
-   BLIND COOKIE
-   ========================================================= */
-const board = $('#cookie-board');
-const partsBox = $('#cookie-parts');
-const blind = $('#blindfold');
-const cookie = { i: 0, taps: [] };
-
-const faceImg = $('.cookie-face', board);
-const noFace = () => { faceImg.hidden = true; board.classList.add('no-face'); };
-if (faceImg.complete && faceImg.naturalWidth === 0) noFace();
-else faceImg.addEventListener('error', noFace, { once: true });
-
-// stand-in shapes until the commissioned art is in assets/cookie/
-const FALLBACK_SVG = {
-  brows: '<svg viewBox="0 0 100 20"><path d="M4 14 Q20 2 38 12 M62 12 Q80 2 96 14" stroke="#331800" stroke-width="6" fill="none" stroke-linecap="round"/></svg>',
-  'eye-l': '<svg viewBox="0 0 40 50"><ellipse cx="20" cy="25" rx="16" ry="22" fill="#000"/><ellipse cx="13" cy="17" rx="4" ry="7" fill="#fff"/></svg>',
-  'eye-r': '<svg viewBox="0 0 40 50"><ellipse cx="20" cy="25" rx="16" ry="22" fill="#000"/><ellipse cx="13" cy="17" rx="4" ry="7" fill="#fff"/></svg>',
-  nose: '<svg viewBox="0 0 30 22"><path d="M3 3 H27 L15 19 Z" fill="#E9A8A6" stroke="#331800" stroke-width="2"/></svg>',
-  mouth: '<svg viewBox="0 0 60 26"><path d="M4 6 Q17 24 30 8 Q43 24 56 6" stroke="#331800" stroke-width="5" fill="none" stroke-linecap="round"/></svg>',
-};
-function partNode(part, x, y) {
-  const node = el('div', { class: 'cookie-part' });
-  node.style.left = x + '%';
-  node.style.top = y + '%';
-  node.style.width = part.w + '%';
-  const img = el('img', { src: part.img, alt: '' });
-  img.addEventListener('error', () => { node.innerHTML = FALLBACK_SVG[part.id] || ''; }, { once: true });
-  node.append(img);
-  return node;
-}
-function cookieView(name) { $$('#cookie [data-cookie-view]').forEach((v) => (v.hidden = v.dataset.cookieView !== name)); }
-function cookieStart() {
-  cookie.i = 0; cookie.taps = [];
-  partsBox.replaceChildren();
-  $$('.tap-dot', blind).forEach((d) => d.remove());
-  blind.hidden = false;
-  $('#topping-total').textContent = COOKIE_PARTS.length;
-  promptPart();
-  cookieView('play');
-  blind.focus();
-}
-function promptPart() {
-  $('#topping-num').textContent = cookie.i + 1;
-  $('#topping-name').textContent = COOKIE_PARTS[cookie.i].label;
-  $('#blind-label').textContent = `Tap to place the ${COOKIE_PARTS[cookie.i].label}`;
-}
-blind.addEventListener('click', (e) => {
-  const r = blind.getBoundingClientRect();
-  // keyboard "click" has no position: drop it in the middle
-  const x = e.detail === 0 ? 50 : ((e.clientX - r.left) / r.width) * 100;
-  const y = e.detail === 0 ? 50 : ((e.clientY - r.top) / r.height) * 100;
-  cookie.taps.push({ x, y });
-  const dot = el('span', { class: 'tap-dot' });
-  dot.style.left = x + '%'; dot.style.top = y + '%';
-  blind.append(dot);
-  cookie.i++;
-  if (cookie.i < COOKIE_PARTS.length) promptPart();
-  else revealCookie();
-});
-function revealCookie() {
-  blind.hidden = true;
-  let total = 0;
-  COOKIE_PARTS.forEach((part, i) => {
-    const t = cookie.taps[i];
-    partsBox.append(partNode(part, t.x, t.y));
-    const dist = Math.hypot(t.x - part.x, t.y - part.y);
-    total += Math.max(0, 1 - dist / 30);
-  });
-  const pct = Math.round((total / COOKIE_PARTS.length) * 100);
-  $('#cookie-score').textContent = pct;
-  $('#cookie-msg').textContent =
-    pct >= 85 ? 'A perfect cookie! Are you sure you were not peeking?' :
-    pct >= 60 ? 'Cute! Tyun would still eat it.' :
-    pct >= 30 ? 'Abstract art, but make it delicious.' :
-    'This cookie has seen things... try again!';
-  cookieView('done');
-}
-$('#cookie').addEventListener('click', (e) => {
-  const act = e.target.closest('[data-cookie]')?.dataset.cookie;
-  if (act === 'start') cookieStart();
-  if (act === 'quit') { blind.hidden = true; partsBox.replaceChildren(); cookieView('idle'); }
 });
 
 /* =========================================================

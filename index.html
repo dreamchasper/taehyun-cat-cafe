@@ -171,29 +171,30 @@
           <h2 class="panel-title yellow small-title">Blind Cookie</h2>
           <div class="cookie-body">
             <div class="cookie-board" id="cookie-board">
-              <img class="cookie-face" src="assets/cookie/face.png" alt="" data-fallback="face">
+              <img class="cookie-layer" id="cookie-base" src="assets/cookie/base.png" alt="">
               <div class="cookie-parts" id="cookie-parts"></div>
-              <button type="button" class="blindfold" id="blindfold" hidden aria-label="Tap to place the topping"><span id="blind-label">Tap to place</span></button>
+              <img class="cookie-layer" id="cookie-final" src="assets/cookie/final.png" alt="The cookie decorated correctly" hidden>
+              <button type="button" class="blindfold" id="blindfold" hidden><span id="blind-label">Tap to place</span></button>
             </div>
             <div class="cookie-side">
               <div data-cookie-view="idle">
-                <p class="small">Decorate the cookie face without looking! Place 5 toppings blind, then see how it turns out.</p>
+                <p class="small">Decorate the cookie face without looking! Place <span class="cookie-count">4</span> toppings blind, then see how it turns out.</p>
                 <button type="button" class="btn-dark" data-cookie="start">Start game</button>
               </div>
               <div data-cookie-view="play" hidden>
                 <p class="small">Tap the covered cookie where you think each topping goes.</p>
-                <div class="bold">Topping <span id="topping-num">1</span>/<span id="topping-total">5</span>: <span id="topping-name"></span></div>
+                <div class="bold">Topping <span id="topping-num">1</span>/<span class="cookie-count">4</span>: <span id="topping-name"></span></div>
                 <div class="btn-row">
                   <button type="button" class="btn-light" data-cookie="quit">Quit</button>
                 </div>
               </div>
               <div data-cookie-view="done" hidden>
-                <div class="small bold">Cookie accuracy</div>
+                <div class="small bold" id="cookie-label">Cookie accuracy</div>
                 <div class="big-score small-big"><span id="cookie-score">0</span>%</div>
                 <p class="small" id="cookie-msg"></p>
                 <div class="btn-row">
                   <button type="button" class="btn-dark" data-cookie="start">Play again</button>
-                  <button type="button" class="btn-light" data-cookie="quit">Done</button>
+                  <button type="button" class="btn-light" id="cookie-compare" aria-pressed="false">See the real one</button>
                 </div>
               </div>
             </div>

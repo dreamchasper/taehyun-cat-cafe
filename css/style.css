@@ -217,14 +217,9 @@ button { cursor: pointer; }
 .big-score.small-big { font-size: 48px; }
 
 .cookie-body { padding: 14px 16px 18px; display: flex; flex-wrap: wrap; gap: 14px; align-items: flex-start; }
-.cookie-board { position: relative; flex: 0 0 220px; width: 220px; height: 220px; background: var(--slot); overflow: hidden; touch-action: manipulation; }
-.cookie-face { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
-.cookie-face.fallback { display: none; }
-.cookie-board.no-face { background: radial-gradient(circle at 50% 52%, #E8B878 0 44%, #C98E4F 44% 47%, var(--slot) 47%); }
+.cookie-board { position: relative; flex: 0 0 220px; width: 220px; height: 220px; background: var(--milk); border: 2px dashed var(--brown-2); overflow: hidden; touch-action: manipulation; }
+.cookie-layer { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; pointer-events: none; }
 .cookie-parts { position: absolute; inset: 0; }
-.cookie-part { position: absolute; transform: translate(-50%, -50%); pointer-events: none; }
-.cookie-part img, .cookie-part svg { width: 100%; height: auto; display: block; }
-.target-dot { position: absolute; width: 10px; height: 10px; margin: -5px 0 0 -5px; border: 2px dashed var(--brown); border-radius: 50%; }
 .blindfold {
   position: absolute; inset: 0; border: 0; padding: 0;
   background: repeating-linear-gradient(45deg, var(--brown) 0 14px, #43230A 14px 28px);
