@@ -1,14 +1,5 @@
 # Taehyun's Cat Cafe ☕🐾
 
-Website ulang tahun Taehyun (fan project non-komersial). Isinya HTML + CSS + JavaScript biasa, tanpa build tool, jadi bisa langsung di-upload ke Vercel, GitHub Pages, atau Netlify.
-
-- `index.html` adalah kafenya (halaman utama)
-- `admin.html` adalah Staff Room, khusus kamu & Moana (alamatnya `/admin`)
-
----
-
-## Isi folder
-
 ```
 index.html          halaman utama
 admin.html          staff room (login, kelola fanart, moderasi ucapan)
@@ -23,8 +14,6 @@ supabase/schema.sql database + aturan keamanan (tinggal copy-paste)
 assets/             gambar
 vercel.json         biar /admin jalan tanpa .html
 ```
-
-Yang biasanya perlu kamu edit cuma **`js/config.js`** dan **`js/content.js`**.
 
 ---
 
