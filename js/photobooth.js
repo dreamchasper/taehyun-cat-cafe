@@ -1,7 +1,3 @@
-// =========================================================
-// Photobooth: 4 selfies with a countdown, printed as a cafe strip.
-// Everything happens in the visitor's browser: nothing is uploaded.
-// =========================================================
 import { BIRTHDAY_LABEL, SITE_URL, HASHTAG } from './config.js';
 
 const $ = (sel) => document.querySelector(sel);

@@ -1,9 +1,3 @@
-// =========================================================
-// CONTENT — text you can change any time, no coding needed.
-// Keep the commas and quotes as they are.
-// =========================================================
-
-// Random fun facts (button on the left of "Order a Wish!")
 export const FUN_FACTS = [
   '[Fun fact 1 from the ult crew]',
   '[Fun fact 2 from the ult crew]',
@@ -11,8 +5,6 @@ export const FUN_FACTS = [
   '[Fun fact 4 from the ult crew]',
 ];
 
-// Quiz. c = which answer is correct, counting from 0 (0 = first, 3 = fourth).
-// These are MOCK questions. Replace them with the real ones.
 export const QUIZ = [
   { q: "What's the cafe's signature drink?", a: ['Tyun Latte', 'Moa Mocha', 'Star Cream Soda', 'Tabby Tea'], c: 0 },
   { q: 'How many cats work the morning shift?', a: ['3', '5', '7', '9'], c: 1 },
@@ -26,7 +18,6 @@ export const QUIZ = [
   { q: "What's the number one house rule?", a: ['No phones', 'No pulling tails', 'No talking', 'No sugar'], c: 1 },
 ];
 
-// Score messages, checked from the top: first one whose "min" you reach wins
 export const QUIZ_MESSAGES = [
   { min: 9, text: 'Certified Tyun expert. The cats bow to you.' },
   { min: 6, text: 'Nice! You clearly hang out at this cafe.' },
@@ -34,7 +25,6 @@ export const QUIZ_MESSAGES = [
   { min: 0, text: 'Oops! Grab a latte and try again ~' },
 ];
 
-// Cafe Playlist: the play button opens the Spotify link in a new tab
 export const SONGS = [
   { title: '[Song title]', category: '[Category]', url: 'https://open.spotify.com/' },
   { title: '[Song title]', category: '[Category]', url: 'https://open.spotify.com/' },
@@ -47,7 +37,6 @@ export const SONGS = [
   { title: '[Song title]', category: '[Category]', url: 'https://open.spotify.com/' },
 ];
 
-// Meet The Crew! url is optional (leave '' for no link)
 export const CREW = [
   { role: 'Quiz Master', people: [{ name: '[@username]', url: '' }, { name: '[@username]', url: '' }] },
   { role: 'Moartists', people: [{ name: '[@username]', url: '' }, { name: '[@username]', url: '' }] },
@@ -55,10 +44,6 @@ export const CREW = [
   { role: 'Head Barista', people: [{ name: 'angelb1tten', url: '' }] },
 ];
 
-// Blind Cookie. Put the commissioned art in assets/cookie/ with these names
-// (transparent PNGs, all drawn on the SAME square canvas as face.png works best).
-// x / y = where the part belongs, in % of the cookie (0 = left/top, 100 = right/bottom)
-// w = how wide the part is, in % of the cookie.
 export const COOKIE_PARTS = [
   { id: 'brows', label: 'eyebrows', img: 'assets/cookie/brows.png', x: 50, y: 34, w: 46 },
   { id: 'eye-l', label: 'left eye', img: 'assets/cookie/eye-left.png', x: 37, y: 47, w: 18 },
@@ -67,8 +52,6 @@ export const COOKIE_PARTS = [
   { id: 'mouth', label: 'mouth', img: 'assets/cookie/mouth.png', x: 50, y: 70, w: 22 },
 ];
 
-// Gallery samples: only shown in local mode (no Supabase yet).
-// Once Supabase is set up, fanarts come from the admin page instead.
 export const SAMPLE_FANARTS = [
   { image_url: '', title: '[Fanart 1]', artist: '[Artist name]', handle: '@username', link: 'https://x.com/' },
   { image_url: '', title: '[Fanart 2]', artist: '[Artist name]', handle: '@username', link: 'https://x.com/' },

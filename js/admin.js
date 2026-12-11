@@ -1,8 +1,3 @@
-// =========================================================
-// Staff Room (admin.html): login, manage fanarts, moderate wishes
-// Security lives in Supabase (supabase/schema.sql): even if someone
-// finds this page, only accounts listed in the "admins" table can change data.
-// =========================================================
 import { isConfigured, getSupabase, fanartUrl, FANART_BUCKET } from './supabase.js';
 
 const $ = (sel, root = document) => root.querySelector(sel);

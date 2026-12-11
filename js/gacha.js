@@ -1,11 +1,5 @@
-// =========================================================
-// Gacha PC: tap the card, get a random Taehyun photocard.
-// Photocards come from the Staff Room (Photocards tab).
-// Without Supabase it uses SAMPLE_PCS below.
-// =========================================================
 import { getSupabase, fanartUrl } from './supabase.js';
 
-// Only used in local mode (no Supabase keys yet)
 const SAMPLE_PCS = [
   { id: 's1', image_url: '', caption: '[PC 1]' },
   { id: 's2', image_url: '', caption: '[PC 2]' },

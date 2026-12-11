@@ -1,6 +1,3 @@
-// Shared Supabase helpers (used by main.js and admin.js).
-// The Supabase library only loads when config.js has your keys,
-// so the site still works in "local mode" without it.
 import { SUPABASE_URL, SUPABASE_ANON_KEY } from './config.js';
 
 export const isConfigured = Boolean(SUPABASE_URL && SUPABASE_ANON_KEY);
@@ -16,7 +13,6 @@ export async function getSupabase() {
   return client;
 }
 
-// Turns a stored file path into a public image link (full links pass through)
 export function fanartUrl(path) {
   if (!path) return '';
   if (/^https?:\/\//.test(path)) return path;
