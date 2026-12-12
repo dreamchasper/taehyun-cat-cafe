@@ -64,8 +64,12 @@ button { cursor: pointer; }
   text-align: center; font-weight: 700; font-size: 12px;
   text-decoration: none; color: var(--ink);
 }
-.tabs a + a { border-left: 0; }
-.tabs a:hover { background: var(--honey); }
+/* every tab keeps its own full outline; neighbours overlap by the border width */
+.tabs a + a { margin-left: -2px; }
+/* tabs lift up on hover (text too), staying attached to the brown bar */
+.tabs { align-items: flex-end; }
+.tabs a { position: relative; margin-top: 8px; transition: margin-top .15s ease, padding-bottom .15s ease, background-color .15s ease; }
+.tabs a:hover, .tabs a:focus-visible { z-index: 1; margin-top: 0; padding-bottom: 13px; background: var(--honey); }
 .bar {
   position: relative;
   background: var(--brown); color: var(--milk);
@@ -396,3 +400,19 @@ button { cursor: pointer; }
 }
 .pc-card.shine .pc-front::after { animation: shine 1s .3s ease-out; }
 @keyframes shine { to { transform: translateX(130%); } }
+
+/* ---------- sparkly mouse trail ---------- */
+.trail-layer { position: fixed; inset: 0; pointer-events: none; z-index: 100; overflow: hidden; }
+.trail-layer i {
+  position: absolute;
+  background: currentColor;
+  clip-path: polygon(50% 0, 61% 39%, 100% 50%, 61% 61%, 50% 100%, 39% 61%, 0 50%, 39% 39%);
+  filter: drop-shadow(0 0 1px #331800) drop-shadow(0 0 3px rgba(255, 255, 255, .9));
+  transform: translate(-50%, -50%) scale(0);
+  animation: trail 1.1s ease-out forwards;
+}
+@keyframes trail {
+  0% { transform: translate(-50%, -50%) scale(0) rotate(0deg); opacity: 1; }
+  25% { transform: translate(-50%, -50%) scale(1) rotate(calc(var(--spin) * .3)); opacity: 1; }
+  100% { transform: translate(calc(-50% + var(--drift)), calc(-50% + 26px)) scale(.2) rotate(var(--spin)); opacity: 0; }
+}

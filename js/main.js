@@ -7,6 +7,7 @@ import { isConfigured, getSupabase, fanartUrl } from './supabase.js';
 import './gacha.js';
 import './photobooth.js';
 import './cookie.js';
+import './trail.js';
 
 const $ = (sel, root = document) => root.querySelector(sel);
 const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
