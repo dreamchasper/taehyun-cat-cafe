@@ -350,7 +350,7 @@ button { cursor: pointer; }
 .booth { padding: 16px; display: flex; flex-wrap: wrap; gap: 18px; }
 .booth-stage { position: relative; flex: 2 1 380px; min-width: 0; aspect-ratio: 4 / 3; background: var(--brown); border: 2px solid var(--ink); overflow: hidden; display: flex; align-items: center; justify-content: center; }
 .booth-stage video { width: 100%; height: 100%; object-fit: cover; transform: scaleX(-1); }
-#booth-result { height: 100%; width: auto; max-width: 100%; object-fit: contain; background: var(--milk); }
+#booth-result { position: absolute; inset: 0; margin: auto; height: 100%; width: auto; max-width: 100%; object-fit: contain; }
 .booth-idle { color: var(--honey); text-align: center; padding: 20px; display: flex; flex-direction: column; align-items: center; gap: 10px; }
 .booth-idle img { width: 130px; }
 .booth-idle p { margin: 0; max-width: 300px; }
